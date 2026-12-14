@@ -2,7 +2,7 @@ import { emojis, ratingLabels, getLanguage, setLanguage, api, makeId } from './s
 
 const copy = {
   en: {
-    title: 'Share your feedback · GRC & BCM', welcomeEyebrow: 'YOUR VOICE MAKES A DIFFERENCE',
+    title: 'Share your feedback · GRC & BCM',
     welcomeDescription: 'We’d love to hear about your GRC & BCM campaign experience. Help us make the next one even better.',
     welcomeSecondary: 'رأيك يهمنا، ويساهم في تطوير حملاتنا القادمة', shareFeedback: 'Share your feedback', oneMinute: 'Less than a minute', anonymous: 'Anonymous feedback',
     backToWelcome: 'Back to welcome', campaignFeedback: 'CAMPAIGN FEEDBACK', justBetweenUs: 'Your voice, in confidence',
@@ -17,7 +17,7 @@ const copy = {
     step: (number) => `QUESTION ${number} OF 3`, reset: (seconds) => `Ready for the next visitor in ${seconds}s`,
   },
   ar: {
-    title: 'شاركنا رأيك · حملة GRC & BCM', welcomeEyebrow: 'رأيك يصنع الفرق',
+    title: 'شاركنا رأيك · حملة GRC & BCM',
     welcomeDescription: 'يسعدنا أن نسمع رأيك حول تجربتك في حملة GRC & BCM. ساعدنا لنقدم تجربة أفضل في المرة القادمة.',
     welcomeSecondary: 'Your voice helps shape what comes next.', shareFeedback: 'شاركنا رأيك', oneMinute: 'أقل من دقيقة', anonymous: 'مشاركة دون اسم',
     backToWelcome: 'العودة إلى البداية', campaignFeedback: 'تقييم الحملة', justBetweenUs: 'رأيك بكل خصوصية',
