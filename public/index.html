@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e2b52">
+  <meta name="description" content="Share your experience of the SANS GRC & BCM campaign. Your feedback helps us make the next campaign even better.">
+  <title>Share your feedback · GRC & BCM</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="survey-page">
+  <div class="campaign-background" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand-hit-area" href="/" aria-label="SANS · GRC & BCM campaign"></a>
+    <div class="language-switch" role="group" aria-label="Language / اللغة">
+      <button type="button" data-language="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true"></span>
+      <button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+    <span class="campaign-accessible">GRC & BCM Campaign</span>
+  </header>
+
+  <main id="main-content">
+    <section id="welcome" class="welcome view" aria-labelledby="welcome-title">
+      <div class="welcome-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="1" opacity=".2"/><path d="M94 80a38 38 0 1 1 4-32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M43 65q17 23 34 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="48" r="3.5" fill="currentColor"/><circle cx="74" cy="48" r="3.5" fill="currentColor"/><path d="M99 24v16m-8-8h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="mark-dot"></span>
+      </div>
+      <p class="eyebrow" data-i18n="welcomeEyebrow">YOUR VOICE MAKES A DIFFERENCE</p>
+      <h1 id="welcome-title"><span data-i18n="welcomeTitle">Your experience.</span><br><span class="accent-text" data-i18n="welcomeAccent">Our next chapter.</span></h1>
+      <p class="welcome-description" data-i18n="welcomeDescription">We’d love to hear about your GRC & BCM campaign experience. Help us make the next one even better.</p>
+      <p class="welcome-arabic" lang="ar" dir="rtl" data-i18n="welcomeSecondary">رأيك يهمنا، ويساهم في تطوير حملاتنا القادمة</p>
+      <button id="start-button" class="button button-primary button-start" type="button"><span data-i18n="shareFeedback">Share your feedback</span><svg class="directional" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <div class="welcome-details"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span data-i18n="oneMinute">Less than a minute</span></span><span class="detail-divider"></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span data-i18n="anonymous">Anonymous feedback</span></span></div>
+    </section>
+
+    <section id="questionnaire" class="questionnaire view" hidden aria-labelledby="question-title">
+      <div class="survey-topline"><button id="home-button" type="button" class="text-button"><svg class="directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span data-i18n="backToWelcome">Back to welcome</span></button><span class="small-label" data-i18n="campaignFeedback">CAMPAIGN FEEDBACK</span></div>
+      <form id="feedback-form" novalidate>
+        <div class="survey-card">
+          <div class="progress-heading"><span id="step-label" class="step-label"></span><span class="privacy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v5c0 5-8 9-8 9S4 17 4 12V7z"/><path d="m8 12 3 3 5-5"/></svg><span data-i18n="justBetweenUs">Your voice, in confidence</span></span></div>
+          <div id="progress" class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Question progress"><span></span><span></span><span></span></div>
+          <div class="question-heading"><p id="question-kicker" class="eyebrow"></p><h1 id="question-title" tabindex="-1"></h1><p id="question-description"></p></div>
+          <fieldset id="rating-fieldset" class="rating-fieldset"><legend class="sr-only" id="rating-legend"></legend><div id="rating-options" class="rating-options"></div><div class="scale-endpoints" aria-hidden="true"><span data-i18n="lessSatisfied">Less satisfied</span><span class="scale-line"></span><span data-i18n="moreSatisfied">More satisfied</span></div></fieldset>
+          <div id="comment-field" class="comment-field" hidden><label for="improvement" class="sr-only" data-i18n="question3">How can we improve future campaigns?</label><textarea id="improvement" name="improvement" maxlength="2000" rows="5" dir="auto" data-i18n-placeholder="commentPlaceholder" placeholder="Your ideas, suggestions, or anything you’d like us to know…"></textarea><div class="comment-meta"><span data-i18n="optionalComment">Optional · Every idea is welcome</span><span id="character-count">0 / 2,000</span></div></div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="survey-actions"><button id="back-button" class="button button-back" type="button"><svg class="directional" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span data-i18n="back">Back</span></button><button id="next-button" class="button button-primary" type="submit"><span id="next-label">Continue</span><svg class="directional" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+        </div>
+      </form>
+      <p class="survey-footnote" data-i18n="surveyFootnote">A few honest thoughts. A better experience for everyone.</p>
+    </section>
+
+    <section id="thank-you" class="thank-you view" hidden aria-labelledby="thanks-title"><div class="success-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="m20 32 8 8 17-17"/></svg></div><p class="eyebrow" data-i18n="feedbackReceived">FEEDBACK RECEIVED</p><h1 id="thanks-title" tabindex="-1"><span data-i18n="thankYou">Thank you for</span><br><span class="accent-text" data-i18n="makingDifference">making a difference.</span></h1><p class="welcome-description" data-i18n="thanksDescription">Your feedback is in. Your perspective helps shape more meaningful campaigns ahead.</p><button id="another-button" class="button button-primary" type="button"><span data-i18n="backToWelcome">Back to welcome</span><svg class="directional" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><p class="reset-note" id="reset-note" aria-live="off"></p></section>
+  </main>
+
+  <footer class="site-footer"><span data-i18n="footerCampaign">GRC & BCM CAMPAIGN</span><span class="footer-center"><span class="status-dot"></span><span data-i18n="footerMessage">Together, we keep getting better.</span></span><a href="/admin" class="admin-link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span data-i18n="adminAccess">Admin access</span></a></footer>
+  <noscript><p class="noscript-message">Please enable JavaScript to share your feedback. يرجى تفعيل JavaScript للمشاركة برأيك.</p></noscript>
+</body>
+</html>

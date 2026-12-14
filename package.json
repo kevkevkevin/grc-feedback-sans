@@ -1,0 +1,19 @@
+{
+  "name": "sans-campaign-feedback",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual GRC & BCM campaign feedback, built with HTML, CSS and JavaScript.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": { "zod": "^4.6.6" },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
