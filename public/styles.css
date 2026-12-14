@@ -26,3 +26,22 @@
   font-size: clamp(15px, 1.2vw, 18px);
   margin: 18px 0 32px;
 }
+
+.survey-page,
+.admin-page {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.campaign-background {
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  left: env(safe-area-inset-left, 0px);
+  bottom: 0;
+  height: auto;
+}
+
+@media (display-mode: standalone) {
+  body { overscroll-behavior-y: none; }
+}

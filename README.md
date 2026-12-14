@@ -25,6 +25,16 @@ To use an iPad on the same Wi-Fi, keep this computer and server running, then vi
 - Thank-you screen returns to the welcome screen after 20 seconds for the next visitor.
 - No participant names, email addresses or IP addresses are stored in feedback.
 
+## Install on the home screen
+
+The app is a Progressive Web App (PWA). It opens in its own app window when launched from a home-screen icon.
+
+- **iPad/iPhone:** Open the live HTTPS site in Safari, tap **Share → Add to Home Screen → Add**. If shown, keep **Open as Web App** enabled. Launch it from the new **SANS Feedback** icon. If you added a bookmark before this update, remove that old shortcut and add it again.
+- **Android:** Open the site in Chrome and choose **Install app** or **Add to Home screen** from the menu.
+- **Desktop:** Use the browser's install option when available.
+
+After its first successful online visit, the public survey and campaign background can load offline. Submitting feedback, signing in and viewing admin responses require an internet connection. Offline submissions display an error and preserve the current answers for retry; no success is shown until the server saves the response. The service worker never caches API responses or admin pages. Online visits fetch current resources so later design changes are picked up.
+
 ## Storage and admin
 
 Responses are saved in **`data/feedback.json`**, outside the publicly served files. Keep this file backed up. Scores use **1 = very dissatisfied** through **5 = very satisfied**. Each record contains:

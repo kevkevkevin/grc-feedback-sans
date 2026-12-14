@@ -57,7 +57,9 @@ before(async () => { directory = await mkdtemp(join(tmpdir(), 'grc-feedback-test
 after(async () => { await stop(); await rm(directory, { recursive: true, force: true }); });
 
 test('serves the bilingual app and keeps data and server files private', async () => {
-  for (const path of ['/', '/admin', '/styles.css', '/app.js', '/shared.js', '/admin.js', '/assets/campaign-background.jpeg']) {
+  for (const path of ['/', '/admin', '/styles.css', '/app.js', '/shared.js', '/admin.js', '/assets/campaign-background.jpeg',
+    '/pwa.js', '/sw.js', '/manifest.webmanifest', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
+    '/assets/icons/icon-maskable-512.png', '/assets/icons/apple-touch-icon.png']) {
     const response = await request(path);
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
@@ -66,6 +68,8 @@ test('serves the bilingual app and keeps data and server files private', async (
     assert.equal((await request(path)).status, 404, path);
   }
   assert.match(await (await request('/')).text(), /data-language="ar"/);
+  assert.match((await request('/manifest.webmanifest')).headers.get('content-type'), /application\/manifest\+json/);
+  assert.match((await request('/sw.js')).headers.get('content-type'), /javascript/);
 });
 
 test('validates scores, language, IDs and comments before saving', async () => {

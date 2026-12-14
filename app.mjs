@@ -26,6 +26,13 @@ const publicFiles = new Map([
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/admin.js', ['admin.js', 'text/javascript; charset=utf-8']],
   ['/shared.js', ['shared.js', 'text/javascript; charset=utf-8']],
+  ['/pwa.js', ['pwa.js', 'text/javascript; charset=utf-8']],
+  ['/sw.js', ['sw.js', 'text/javascript; charset=utf-8']],
+  ['/manifest.webmanifest', ['manifest.webmanifest', 'application/manifest+json; charset=utf-8']],
+  ['/assets/icons/icon-192.png', ['assets/icons/icon-192.png', 'image/png']],
+  ['/assets/icons/icon-512.png', ['assets/icons/icon-512.png', 'image/png']],
+  ['/assets/icons/icon-maskable-512.png', ['assets/icons/icon-maskable-512.png', 'image/png']],
+  ['/assets/icons/apple-touch-icon.png', ['assets/icons/apple-touch-icon.png', 'image/png']],
   ['/assets/favicon.svg', ['assets/favicon.svg', 'image/svg+xml']],
   ['/assets/campaign-background.jpeg', ['assets/campaign-background.jpeg', 'image/jpeg']],
 ]);
