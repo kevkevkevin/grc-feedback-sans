@@ -1,29 +1,66 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { BlobNotFoundError, BlobPreconditionFailedError } from '@vercel/blob';
 import { createBlobStore } from '../lib/blob-store.mjs';
 
 function fakeClient() {
   const files = new Map();
   let version = 0;
   return { files,
+    async head(path) {
+      const file = files.get(path);
+      if (!file) throw new BlobNotFoundError();
+      return { etag: file.etag };
+    },
     async get(path, options) {
       assert.equal(options.access, 'private'); assert.equal(options.useCache, false);
       const file = files.get(path);
       if (!file) return null;
-      return { statusCode: 200, stream: new Response(file.text).body, blob: { etag: file.etag } };
+      return { statusCode: 200, stream: new Response(file.text).body, blob: { etag: `download-${file.etag}` } };
     },
     async put(path, text, options) {
       await new Promise(resolve => setImmediate(resolve));
       assert.equal(options.access, 'private'); assert.equal(options.addRandomSuffix, false);
       const file = files.get(path);
       if (file && !options.allowOverwrite) throw new Error('Blob already exists');
-      if (options.ifMatch && file?.etag !== options.ifMatch) throw Object.assign(new Error('ETag changed'), { name: 'BlobPreconditionFailedError' });
+      if (options.ifMatch && file?.etag !== options.ifMatch) throw new BlobPreconditionFailedError();
       files.set(path, { text, etag: `version-${++version}` });
     },
   };
 }
 const response = () => ({ id: randomUUID(), language: 'ar', overallExperience: 5, activitiesEngagement: 4, improvement: 'أنشطة أكثر' });
+
+test('a second feedback submission uses the storage version rather than a download ETag', async () => {
+  const store = createBlobStore(fakeClient());
+  const first = response(); const second = response();
+  await store.saveFeedback(first);
+  await store.saveFeedback(second);
+  const records = await store.readFeedback();
+  assert.deepEqual(records.map(record => record.id), [first.id, second.id]);
+});
+
+test('a write between metadata and content reads is retried without losing feedback', async () => {
+  const client = fakeClient();
+  const first = { ...response(), submittedAt: new Date().toISOString() };
+  const other = { ...response(), submittedAt: new Date().toISOString() };
+  const next = response();
+  const path = 'grc-feedback/feedback.json';
+  client.files.set(path, { text: JSON.stringify([first]), etag: 'original-version' });
+  const originalHead = client.head;
+  let injected = false;
+  client.head = async pathname => {
+    const metadata = await originalHead(pathname);
+    if (!injected) {
+      injected = true;
+      client.files.set(path, { text: JSON.stringify([first, other]), etag: 'concurrent-version' });
+    }
+    return metadata;
+  };
+  const store = createBlobStore(client);
+  await store.saveFeedback(next);
+  assert.deepEqual((await store.readFeedback()).map(record => record.id), [first.id, other.id, next.id]);
+});
 
 test('private cloud JSON survives separate instances and concurrent submissions', async () => {
   const client = fakeClient();

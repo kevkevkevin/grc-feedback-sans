@@ -13,7 +13,7 @@ const copy = {
     back: 'Back', continue: 'Continue', submit: 'Send feedback', sending: 'Sending…', surveyFootnote: 'A few honest thoughts. A better experience for everyone.',
     feedbackReceived: 'FEEDBACK RECEIVED', thankYou: 'Thank you for', makingDifference: 'making a difference.', thanksDescription: 'Your feedback is in. Your perspective helps shape more meaningful campaigns ahead.',
     footerCampaign: 'GRC & BCM CAMPAIGN', footerMessage: 'Together, we keep getting better.', adminAccess: 'Admin access',
-    chooseRating: 'Please choose an emoji to continue.', saveError: 'We couldn’t save your feedback. Check your connection and try again. Your answers are still here.',
+    chooseRating: 'Please choose an emoji to continue.', saveError: 'We couldn’t save your feedback. Please try again. Your answers are still here.',
     step: (number) => `QUESTION ${number} OF 3`, reset: (seconds) => `Ready for the next visitor in ${seconds}s`,
   },
   ar: {
@@ -28,7 +28,7 @@ const copy = {
     back: 'السابق', continue: 'التالي', submit: 'إرسال التقييم', sending: 'جارٍ الإرسال…', surveyFootnote: 'آراؤكم الصادقة تصنع تجربة أفضل للجميع.',
     feedbackReceived: 'تم استلام تقييمك', thankYou: 'شكرًا لك،', makingDifference: 'رأيك يصنع الفرق.', thanksDescription: 'وصلنا تقييمك. مساهمتك تساعدنا على تقديم حملات أكثر أثرًا في المستقبل.',
     footerCampaign: 'حملة GRC & BCM', footerMessage: 'معًا، نواصل التطور.', adminAccess: 'دخول الإدارة',
-    chooseRating: 'يرجى اختيار رمز تعبيري للمتابعة.', saveError: 'تعذّر حفظ تقييمك. تحقق من الاتصال وحاول مرة أخرى. إجاباتك لا تزال محفوظة هنا.',
+    chooseRating: 'يرجى اختيار رمز تعبيري للمتابعة.', saveError: 'تعذّر حفظ تقييمك. يرجى المحاولة مرة أخرى. إجاباتك لا تزال محفوظة هنا.',
     step: (number) => `السؤال ${number} من ٣`, reset: (seconds) => `جاهز للمشارك التالي خلال ${seconds} ثانية`,
   },
 };
